@@ -28,7 +28,7 @@ pipeline {
         }
         stage('OWASP ZAP') {
             steps {
-                bat 'docker run --rm --network zapnet -v "%WORKSPACE%":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://xss-app:5000 -r zap-report.html || exit /b 0'
+                                bat 'docker run --rm --network zapnet -v "%WORKSPACE%":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable zap-full-scan.py -t "http://xss-app:5000/?input=test" -m 2 -T 8 -r zap-report.html || exit /b 0'
             }
         }
     }
